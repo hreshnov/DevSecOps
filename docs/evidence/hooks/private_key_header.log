@@ -1,0 +1,9 @@
+Detect hardcoded secrets.................................................Passed
+detect private key.......................................................Failed
+- hook id: detect-private-key
+- exit code: 1
+
+Private key found: key_fixture.txt
+
+check for added large files..............................................Passed
+check for merge conflicts................................................Passed

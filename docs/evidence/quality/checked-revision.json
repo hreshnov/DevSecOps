@@ -1,0 +1,6 @@
+{
+  "revision": "e8e7f01b40dfcebf37d6ab81afdbcc889f3e323a",
+  "all_local_signatures": "Good",
+  "precommit_all_files": "passed",
+  "gitleaks_history_findings": 0
+}

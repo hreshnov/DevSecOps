@@ -1,0 +1,70 @@
+
+⠋ Generating mutants
+⠙ Generating mutants
+⠙ Generating mutants
+⠙ Generating mutants
+⠙ Generating mutants
+⠙ Generating mutants
+    done in 149ms (0 files mutated, 3 ignored, 2 unmodified)
+    Warning: 6 dependency file(s) changed since the last full run: .github/CODEOWNERS, .github/workflows/quality.yml, perf/common.js, perf/load.js, perf/stress.js, pyproject.toml
+    These cannot be tracked for behavioral changes, so cached results were kept.
+    If the changes affect your tests, delete the mutants/ directory or set on_dependency_change = "rerun".
+    1 test file(s) changed since the last run: tests/test_service.py
+
+⠙ Listing all tests 
+⠹ Listing all tests
+⠸ Listing all tests
+Found 17 new or changed tests, rerunning stats collection
+
+⠼ Running stats    
+⠴ Running stats
+⠦ Running stats
+    done
+    Re-testing 99 mutant(s) affected by the test changes
+
+⠧ Running clean tests
+⠇ Running clean tests
+⠏ Running clean tests
+⠋ Running clean tests
+    done
+
+⠙ Running forced fail test
+⠹ Running forced fail test
+    done
+Running mutation testing
+
+⠸ 0/99  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠼ 0/99  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠴ 0/99  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠦ 1/99  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠧ 2/99  🎉 2 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠇ 4/99  🎉 4 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠏ 8/99  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠋ 12/99  🎉 12 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠙ 15/99  🎉 15 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠹ 17/99  🎉 17 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠸ 20/99  🎉 20 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠼ 23/99  🎉 23 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠴ 27/99  🎉 27 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠦ 31/99  🎉 31 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠧ 35/99  🎉 35 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠇ 37/99  🎉 37 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠏ 39/99  🎉 39 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠋ 44/99  🎉 44 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠙ 45/99  🎉 45 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠹ 48/99  🎉 48 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠸ 52/99  🎉 52 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠼ 55/99  🎉 55 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠴ 58/99  🎉 58 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠦ 60/99  🎉 60 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠧ 63/99  🎉 63 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠇ 66/99  🎉 66 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠏ 69/99  🎉 69 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠋ 71/99  🎉 71 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠙ 76/99  🎉 76 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠹ 78/99  🎉 78 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠸ 80/99  🎉 80 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠼ 82/99  🎉 82 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠴ 85/99  🎉 85 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+⠦ 99/99  🎉 99 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+20.34 mutations/second

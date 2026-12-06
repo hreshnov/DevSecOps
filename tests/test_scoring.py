@@ -1,3 +1,4 @@
+import re
 import pytest
 from escape_lab.scoring import calculate_score, eligible_for_record
 
@@ -28,17 +29,20 @@ def test_record_eligibility_boundary(hints, expected):
 
 @pytest.mark.parametrize('value', [-1, True, False, 0.5, '1', None])
 def test_invalid_elapsed_is_rejected(value):
-    with pytest.raises(ValueError):
+    message = "elapsed_seconds не може бути від'ємним" if type(value) is int else 'elapsed_seconds має бути цілим числом'
+    with pytest.raises(ValueError, match='^' + re.escape(message) + '$'):
         calculate_score(value, 0)
 
 
 @pytest.mark.parametrize('value', [-1, True, False, 0.5, '1', None])
 def test_invalid_hints_is_rejected(value):
-    with pytest.raises(ValueError):
+    message = "hints не може бути від'ємним" if type(value) is int else 'hints має бути цілим числом'
+    with pytest.raises(ValueError, match='^' + re.escape(message) + '$'):
         calculate_score(600, value)
 
 
 @pytest.mark.parametrize('value', [-1, True, 0.5, '1', None])
 def test_eligibility_rejects_invalid_hints(value):
-    with pytest.raises(ValueError):
+    message = "hints не може бути від'ємним" if type(value) is int else 'hints має бути цілим числом'
+    with pytest.raises(ValueError, match='^' + re.escape(message) + '$'):
         eligible_for_record(value)

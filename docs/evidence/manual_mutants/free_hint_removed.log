@@ -1,0 +1,129 @@
+.FF..........FFFF..............FFFFF....F......................FFFFF.... [ 92%]
+......                                                                   [100%]
+=================================== FAILURES ===================================
+_________ test_score_has_exact_values_and_equal_record_is_not_updated __________
+tests/test_api.py:28: in test_score_has_exact_values_and_equal_record_is_not_updated
+    assert first.json() == {'score': 2880, 'eligible_for_record': True, 'record_updated': True}
+E   AssertionError: assert {'score': 276...pdated': True} == {'score': 288...pdated': True}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'score': 2760} != {'score': 2880}
+E     Use -v to get more diff
+__________________ test_more_than_three_hints_excludes_record __________________
+tests/test_api.py:35: in test_more_than_three_hints_excludes_record
+    assert response.json() == {'score': 2640, 'eligible_for_record': False, 'record_updated': False}
+E   AssertionError: assert {'score': 252...dated': False} == {'score': 264...dated': False}
+E     
+E     Omitting 2 identical items, use -vv to show
+E     Differing items:
+E     {'score': 2520} != {'score': 2640}
+E     Use -v to get more diff
+_____________________ test_timezone_offsets_are_normalized _____________________
+tests/test_api.py:71: in test_timezone_offsets_are_normalized
+    assert response.json()['score'] == 2880
+E   assert 2760 == 2880
+_________ test_audit_dependency_modes_keep_response_contract[blocking] _________
+tests/test_api.py:77: in test_audit_dependency_modes_keep_response_contract
+    assert client.post('/games/score', json=BODY).json()['score'] == 2880
+E   assert 2760 == 2880
+__________ test_audit_dependency_modes_keep_response_contract[async] ___________
+tests/test_api.py:77: in test_audit_dependency_modes_keep_response_contract
+    assert client.post('/games/score', json=BODY).json()['score'] == 2880
+E   assert 2760 == 2880
+________ test_factory_reads_environment_and_accepts_injected_repository ________
+tests/test_api.py:85: in test_factory_reads_environment_and_accepts_injected_repository
+    assert board.get_best('team-a') == 2880
+E   AssertionError: assert 2760 == 2880
+E    +  where 2760 = get_best('team-a')
+E    +    where get_best = <escape_lab.service.InMemoryLeaderboard object at 0x10a5e9b50>.get_best
+______________________ test_score_boundaries[600-1-3000] _______________________
+tests/test_scoring.py:22: in test_score_boundaries
+    assert calculate_score(elapsed, hints) == expected
+E   assert 2880 == 3000
+E    +  where 2880 = calculate_score(600, 1)
+______________________ test_score_boundaries[600-2-2880] _______________________
+tests/test_scoring.py:22: in test_score_boundaries
+    assert calculate_score(elapsed, hints) == expected
+E   assert 2760 == 2880
+E    +  where 2760 = calculate_score(600, 2)
+______________________ test_score_boundaries[600-3-2760] _______________________
+tests/test_scoring.py:22: in test_score_boundaries
+    assert calculate_score(elapsed, hints) == expected
+E   assert 2640 == 2760
+E    +  where 2640 = calculate_score(600, 3)
+______________________ test_score_boundaries[600-4-2640] _______________________
+tests/test_scoring.py:22: in test_score_boundaries
+    assert calculate_score(elapsed, hints) == expected
+E   assert 2520 == 2640
+E    +  where 2520 = calculate_score(600, 4)
+_______________________ test_score_boundaries[3599-1-1] ________________________
+tests/test_scoring.py:22: in test_score_boundaries
+    assert calculate_score(elapsed, hints) == expected
+E   assert 0 == 1
+E    +  where 0 = calculate_score(3599, 1)
+_______________________ test_score_boundaries[3359-3-1] ________________________
+tests/test_scoring.py:22: in test_score_boundaries
+    assert calculate_score(elapsed, hints) == expected
+E   assert 0 == 1
+E    +  where 0 = calculate_score(3359, 3)
+________________ test_decision_table[600-1-2999-3000-True-True] ________________
+tests/test_service.py:21: in test_decision_table
+    assert (result.score, result.eligible, result.record_updated) == (score, eligible, write)
+E   assert (2880, True, False) == (3000, True, True)
+E     
+E     At index 0 diff: 2880 != 3000
+E     Use -v to get more diff
+_______________ test_decision_table[600-2-2880-2880-True-False] ________________
+tests/test_service.py:21: in test_decision_table
+    assert (result.score, result.eligible, result.record_updated) == (score, eligible, write)
+E   assert (2760, True, False) == (2880, True, False)
+E     
+E     At index 0 diff: 2760 != 2880
+E     Use -v to get more diff
+_______________ test_decision_table[600-3-2900-2760-True-False] ________________
+tests/test_service.py:21: in test_decision_table
+    assert (result.score, result.eligible, result.record_updated) == (score, eligible, write)
+E   assert (2640, True, False) == (2760, True, False)
+E     
+E     At index 0 diff: 2640 != 2760
+E     Use -v to get more diff
+_______________ test_decision_table[600-4-None-2640-False-False] _______________
+tests/test_service.py:21: in test_decision_table
+    assert (result.score, result.eligible, result.record_updated) == (score, eligible, write)
+E   assert (2520, False, False) == (2640, False, False)
+E     
+E     At index 0 diff: 2520 != 2640
+E     Use -v to get more diff
+_________________ test_decision_table[3599-1-None-1-True-True] _________________
+tests/test_service.py:21: in test_decision_table
+    assert (result.score, result.eligible, result.record_updated) == (score, eligible, write)
+E   assert (0, True, True) == (1, True, True)
+E     
+E     At index 0 diff: 0 != 1
+E     Use -v to get more diff
+=============================== warnings summary ===============================
+../../../../../../../Users/justclown/Documents/Codex/2026-12-05/ghbdtn/work/secure_labs_venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/justclown/Documents/Codex/2026-12-05/ghbdtn/work/secure_labs_venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_api.py::test_score_has_exact_values_and_equal_record_is_not_updated
+FAILED tests/test_api.py::test_more_than_three_hints_excludes_record - Assert...
+FAILED tests/test_api.py::test_timezone_offsets_are_normalized - assert 2760 ...
+FAILED tests/test_api.py::test_audit_dependency_modes_keep_response_contract[blocking]
+FAILED tests/test_api.py::test_audit_dependency_modes_keep_response_contract[async]
+FAILED tests/test_api.py::test_factory_reads_environment_and_accepts_injected_repository
+FAILED tests/test_scoring.py::test_score_boundaries[600-1-3000] - assert 2880...
+FAILED tests/test_scoring.py::test_score_boundaries[600-2-2880] - assert 2760...
+FAILED tests/test_scoring.py::test_score_boundaries[600-3-2760] - assert 2640...
+FAILED tests/test_scoring.py::test_score_boundaries[600-4-2640] - assert 2520...
+FAILED tests/test_scoring.py::test_score_boundaries[3599-1-1] - assert 0 == 1
+FAILED tests/test_scoring.py::test_score_boundaries[3359-3-1] - assert 0 == 1
+FAILED tests/test_service.py::test_decision_table[600-1-2999-3000-True-True]
+FAILED tests/test_service.py::test_decision_table[600-2-2880-2880-True-False]
+FAILED tests/test_service.py::test_decision_table[600-3-2900-2760-True-False]
+FAILED tests/test_service.py::test_decision_table[600-4-None-2640-False-False]
+FAILED tests/test_service.py::test_decision_table[3599-1-None-1-True-True] - ...
+17 failed, 61 passed, 1 warning in 1.37s

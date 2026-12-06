@@ -1,0 +1,12 @@
+    escape_lab.service.xǁScoreServiceǁfinish__mutmut_9: survived
+    escape_lab.scoring.x__nonnegative_integer__mutmut_3: survived
+    escape_lab.scoring.x__nonnegative_integer__mutmut_6: survived
+    escape_lab.scoring.x_calculate_score__mutmut_2: survived
+    escape_lab.scoring.x_calculate_score__mutmut_5: survived
+    escape_lab.scoring.x_calculate_score__mutmut_6: survived
+    escape_lab.scoring.x_calculate_score__mutmut_8: survived
+    escape_lab.scoring.x_calculate_score__mutmut_11: survived
+    escape_lab.scoring.x_calculate_score__mutmut_12: survived
+    escape_lab.scoring.x_eligible_for_record__mutmut_2: survived
+    escape_lab.scoring.x_eligible_for_record__mutmut_5: survived
+    escape_lab.scoring.x_eligible_for_record__mutmut_6: survived
