@@ -1,0 +1,16 @@
+{
+  "covered_lines": 132,
+  "num_statements": 132,
+  "percent_covered": 100.0,
+  "percent_covered_display": "100",
+  "missing_lines": 0,
+  "excluded_lines": 7,
+  "percent_statements_covered": 100.0,
+  "percent_statements_covered_display": "100",
+  "num_branches": 26,
+  "num_partial_branches": 0,
+  "covered_branches": 26,
+  "missing_branches": 0,
+  "percent_branches_covered": 100.0,
+  "percent_branches_covered_display": "100"
+}

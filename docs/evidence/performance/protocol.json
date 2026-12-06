@@ -1,0 +1,83 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "python": "3.12.16",
+  "logical_cpus": 11,
+  "file_descriptor_soft_limit": 8192,
+  "k6_version": "k6 v2.4.0 (commit/dd9395906d, go1.26.11, darwin/arm64)",
+  "source_sha256": {
+    "src/escape_lab/service.py": "9fd18891bcfb518636095267c7e01a476d71be71fde2514bcca43c58fa97f05a",
+    "src/escape_lab/config.py": "061caa060f01eb089bbe30e142266f937cbdf9ccad1cec9fddbe11aa4b5f2106",
+    "src/escape_lab/scoring.py": "49ad5a270c0b676837c7f723e9ed42ce96fe5d0cee84aba9f746bd0923eddaf8",
+    "src/escape_lab/__init__.py": "e8a018bf4052555fb3b9489926c227266e143b5cee959fe7dbfea912ed692a99",
+    "src/escape_lab/api.py": "f2813acbd48144051ce634d9342f86908c607c8396b4f8e0ad77784b63df8517",
+    "perf/load.js": "fad92dc525219071b937ca7ab75e55fb0bab1040208f05d517498d241242fc24",
+    "perf/common.js": "86e8b45389e98663858f480154acbd7568d270cc329f0fe3b79a339da9827cb2",
+    "perf/stress.js": "a165479fff01dfabda73ce8f7d9d8845bb9273d38b2ec23315cef15b71f1aeb4"
+  },
+  "k6_GOMAXPROCS": 4,
+  "workers": 1,
+  "host": "127.0.0.1:8015",
+  "CPU_units": "100 percent is one fully used logical CPU",
+  "runs": [
+    {
+      "name": "load_baseline",
+      "audit_mode": "async",
+      "audit_delay_ms": 0,
+      "exit": 0,
+      "seconds": 70.234,
+      "max_cpu_percent": {
+        "api": 47.5,
+        "k6": 96.7
+      },
+      "max_rss_MiB": {
+        "api": 49.31,
+        "k6": 84.86
+      }
+    },
+    {
+      "name": "stress_baseline",
+      "audit_mode": "async",
+      "audit_delay_ms": 0,
+      "exit": 99,
+      "seconds": 66.211,
+      "max_cpu_percent": {
+        "api": 98.4,
+        "k6": 177.1
+      },
+      "max_rss_MiB": {
+        "api": 60.05,
+        "k6": 524.0
+      }
+    },
+    {
+      "name": "stress_blocking",
+      "audit_mode": "blocking",
+      "audit_delay_ms": 50,
+      "exit": 99,
+      "seconds": 66.635,
+      "max_cpu_percent": {
+        "api": 73.8,
+        "k6": 106.1
+      },
+      "max_rss_MiB": {
+        "api": 80.06,
+        "k6": 481.47
+      }
+    },
+    {
+      "name": "stress_async",
+      "audit_mode": "async",
+      "audit_delay_ms": 50,
+      "exit": 99,
+      "seconds": 66.342,
+      "max_cpu_percent": {
+        "api": 91.9,
+        "k6": 127.2
+      },
+      "max_rss_MiB": {
+        "api": 74.8,
+        "k6": 490.11
+      }
+    }
+  ]
+}

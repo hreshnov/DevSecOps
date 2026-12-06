@@ -1,0 +1,24 @@
+{
+  "scope": [
+    "scoring.py",
+    "service.py"
+  ],
+  "before": {
+    "total": 99,
+    "killed": 87,
+    "survived": 12,
+    "score_percent": 87.8787878788
+  },
+  "intermediate": {
+    "total": 99,
+    "killed": 98,
+    "survived": 1
+  },
+  "after": {
+    "total": 99,
+    "killed": 99,
+    "survived": 0,
+    "score_percent": 100
+  },
+  "equivalent_excluded": 0
+}

@@ -1,0 +1,16 @@
+{
+  "health": "ok",
+  "responses": [
+    {
+      "score": 2880,
+      "eligible_for_record": true,
+      "record_updated": true
+    },
+    {
+      "score": 2880,
+      "eligible_for_record": true,
+      "record_updated": false
+    }
+  ],
+  "server_stopped": true
+}

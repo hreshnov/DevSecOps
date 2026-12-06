@@ -1,0 +1,101 @@
+[
+  {
+    "name": "load_baseline",
+    "audit_mode": "async",
+    "audit_delay_ms": 0,
+    "exit": 0,
+    "seconds": 70.234,
+    "max_cpu_percent": {
+      "api": 47.5,
+      "k6": 96.7
+    },
+    "max_rss_MiB": {
+      "api": 49.31,
+      "k6": 84.86
+    },
+    "p95_200_ms": 7.708899999999997,
+    "p95_400_ms": 7.876499999999992,
+    "requests": 62989,
+    "rps": 899.2474268823429,
+    "unexpected_error_rate": 0,
+    "phase_p95_ms": {}
+  },
+  {
+    "name": "stress_baseline",
+    "audit_mode": "async",
+    "audit_delay_ms": 0,
+    "exit": 99,
+    "seconds": 66.211,
+    "max_cpu_percent": {
+      "api": 98.4,
+      "k6": 177.1
+    },
+    "max_rss_MiB": {
+      "api": 60.05,
+      "k6": 524.0
+    },
+    "p95_200_ms": 521.3893,
+    "p95_400_ms": 521.52805,
+    "requests": 117868,
+    "rps": 1811.393667397368,
+    "unexpected_error_rate": 0,
+    "phase_p95_ms": {
+      "100": 8.054399999999998,
+      "300": 53.738499999999995,
+      "600": 234.92155,
+      "1200": 596.9626999999999
+    }
+  },
+  {
+    "name": "stress_blocking",
+    "audit_mode": "blocking",
+    "audit_delay_ms": 50,
+    "exit": 99,
+    "seconds": 66.635,
+    "max_cpu_percent": {
+      "api": 73.8,
+      "k6": 106.1
+    },
+    "max_rss_MiB": {
+      "api": 80.06,
+      "k6": 481.47
+    },
+    "p95_200_ms": 2520.0233999999996,
+    "p95_400_ms": 2512.9571499999997,
+    "requests": 30711,
+    "rps": 471.2655964881897,
+    "unexpected_error_rate": 0,
+    "phase_p95_ms": {
+      "100": 78.33999999999992,
+      "300": 1696.6464,
+      "600": 2288.0378,
+      "1200": 5334.3816
+    }
+  },
+  {
+    "name": "stress_async",
+    "audit_mode": "async",
+    "audit_delay_ms": 50,
+    "exit": 99,
+    "seconds": 66.342,
+    "max_cpu_percent": {
+      "api": 91.9,
+      "k6": 127.2
+    },
+    "max_rss_MiB": {
+      "api": 74.8,
+      "k6": 490.11
+    },
+    "p95_200_ms": 1126.6792,
+    "p95_400_ms": 1124.9323,
+    "requests": 59528,
+    "rps": 913.7089340957807,
+    "unexpected_error_rate": 0,
+    "phase_p95_ms": {
+      "100": 126.90079999999998,
+      "300": 279.3218,
+      "600": 611.83735,
+      "1200": 1388.758
+    }
+  }
+]

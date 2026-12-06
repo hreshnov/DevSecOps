@@ -1,0 +1,27 @@
+{
+  "source_sha256": "49ad5a270c0b676837c7f723e9ed42ce96fe5d0cee84aba9f746bd0923eddaf8",
+  "source_unchanged": true,
+  "mutants": [
+    {
+      "name": "free_hint_removed",
+      "change": "hints - 1 -> hints",
+      "exit": 1,
+      "killed": true,
+      "mutant_sha256": "3b4e90890fb90c494fbc12df9361337bcc2c5fbc41f58e4c1259c5ed0d8957a1"
+    },
+    {
+      "name": "penalty_119",
+      "change": "120 * paid_hints -> 119 * paid_hints",
+      "exit": 1,
+      "killed": true,
+      "mutant_sha256": "4f10224f23001c7fba69e7e9164447892f2544184ec57cfc960600bf35e496ba"
+    },
+    {
+      "name": "third_hint_excluded",
+      "change": "hints <= 3 -> hints < 3",
+      "exit": 1,
+      "killed": true,
+      "mutant_sha256": "eb4365a60b1ab05fe58fba534cea62b1f06ebed565a409dc145f0015cda6183e"
+    }
+  ]
+}

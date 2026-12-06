@@ -8,3 +8,13 @@ description = "Master code: ESC followed by three groups of four digits"
 regex = '''(?:^|[^A-Za-z0-9-])(ESC-[0-9]{4}-[0-9]{4}-[0-9]{4})(?:$|[^A-Za-z0-9-])'''
 secretGroup = 1
 keywords = ["ESC-"]
+
+# These exact published values are content hashes / a public key fingerprint.
+[[allowlists]]
+description = "Exact public evidence digests; no credential values"
+regexTarget = "secret"
+regexes = [
+  '''^f2813acbd48144051ce634d9342f86908c607c8396b4f8e0ad77784b63df8517$''',
+  '''^5ae122f5f20d3d942272fd12cba03afbf5e37fc5e9fd9edec0503a1226779afb$''',
+  '''^FOIVgf/TZD5kN3OCOac8lDOU5JDjCkFOCHgZZTdGAl0$''',
+]

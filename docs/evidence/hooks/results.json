@@ -1,0 +1,16 @@
+[
+  {
+    "case": "master_code",
+    "commit_exit": 1,
+    "head_unchanged": true
+  },
+  {
+    "case": "private_key_header",
+    "commit_exit": 1,
+    "head_unchanged": true
+  },
+  {
+    "case": "explicit_nonfunctional_fixture",
+    "exit": 0
+  }
+]
