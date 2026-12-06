@@ -39,20 +39,42 @@ Vigilant mode увімкнений:
 не виконана. Незалежний рецензент не залучався за умовою індивідуальної
 роботи; не заявляються approval чи Code Owner review від іншої людини.
 
-Поточний стан додавання ключів, публікації, PR та негативних перевірок
-зафіксовано у [delivery-status.md](delivery-status.md). Наявність файлів
-налаштувань локально сама по собі не доводить захист гілки на сервері.
+**PR ЛР1:** [#5](https://github.com/hreshnov/DevSecOps/pull/5). Два робочі
+SSH-підписані коміти інтегровані squash-комітом `010df90`.
+Вікно GitHub Verified показує саме SSH Key Fingerprint:
+
+![SSH Verified](evidence/github/ssh-verified.jpg)
+
+Збережені правила `main` підтверджені UI та негативними експериментами:
+
+![PR та індивідуальний режим](evidence/github/branch-protection-top.jpg)
+![Обов’язковий CI quality](evidence/github/branch-protection-ci.jpg)
+![Підписи, лінійність і заборона обходу](evidence/github/branch-protection-bottom.jpg)
+
+| Перевірка | Реальний результат |
+|---|---|
+| Прямий signed push | GH006, Changes must be made through a pull request |
+| Прямий unsigned push | GH006, Commits must have verified signatures; додатково потрібен PR |
+| Непідписаний PR | [#9](https://github.com/hreshnov/DevSecOps/pull/9): Merging is blocked; Commits must have verified signatures |
+
+Протоколи [signed_direct.log](evidence/remote/signed_direct.log) і
+[unsigned_direct.log](evidence/remote/unsigned_direct.log) мають код
+завершення 1. Контрольний PR закритий **без злиття**; перевірочний файл
+не потрапив у main.
+
+![Блокування непідписаного PR](evidence/github/unsigned-pr-blocked.jpg)
 
 ## Додаткове завдання: Require linear history
 
-Планований спосіб інтеграції — **squash merge**. PR може містити декілька
+Використаний спосіб інтеграції — **squash merge**. PR може містити декілька
 SSH-підписаних робочих комітів; у `main` з'являється один новий коміт з одним
 батьком. Звичайний merge створив би вузол із двома батьками й порушив би
 лінійну історію. Rebase також може зберегти лінію, але змінює хеші робочих
 комітів. Squash-коміт, створений GitHub, підписується ключем GitHub;
 це не SSH-підпис первинних локальних комітів.
 
-Цільовий захист `main`: PR, розв'язані обговорення, підписи, лінійна
+Налаштований захист `main`: PR, `quality` від GitHub Actions, актуальність
+гілки перед злиттям, розв'язані обговорення, підписи, лінійна
 історія, заборона force push і видалення, застосування до адміністраторів.
 В індивідуальному режимі кількість обов'язкових approvals — 0. Для команди
 потрібно додати реального рецензента й увімкнути один approval,
@@ -60,13 +82,22 @@ Dismiss stale approvals та Code Owner review.
 
 ## Експеримент «Самозванець»
 
-Для нього створено окремий [публічний полігон](https://github.com/hreshnov/DevSecOps-impostor-test).
-Допустима демонстрація використовує лише власний GitHub noreply: текст
-`user.name` можна задати довільно, але це не доводить авторство. Віддалений
-результат і його мітку слід оцінювати за фактичним станом полігону, а не за
-самим існуванням репозиторію. Підпис пов'язує вміст коміту з приватним
-ключем; Vigilant mode позначає непідписану атрибуцію як Unverified;
-Require signed commits додає серверну заборону інтеграції.
+В окремому [публічному полігоні](https://github.com/hreshnov/DevSecOps-impostor-test)
+створено підписаний початок і навмисно непідписаний
+[коміт a4b8bf9](https://github.com/hreshnov/DevSecOps-impostor-test/commit/a4b8bf96512bb2f70d8a3d3302ad42b0a9f09c31).
+У Git задано довільне навчальне ім’я автора, але **тільки власну** noreply-адресу.
+GitHub пов’язав email із `hreshnov`, а Vigilant mode показав **Unverified**.
+Це демонстрація недостовірності текстового поля автора, не імітація іншої
+реальної людини. [Локальні дані](evidence/identity/summary.json) підтверджують
+відсутність підпису (`N`). Підпис пов’язує вміст із ключем; серверне правило
+додатково заборонило інтеграцію такого коміту у головному репозиторії.
+
+![Власна атрибуція без підпису](evidence/github/impostor-unverified.jpg)
+
+[Історія main](evidence/remote/main-linear-history.log) після чотирьох PR
+містить п’ять вузлів, у кожного не більш як один батько. PR #8 містив
+підписаний merge-коміт для розв’язання конфліктів у робочій гілці; squash
+не переніс його як merge-вузол у main.
 
 ## Три контрольні питання
 
@@ -87,7 +118,7 @@ Ed25519 і механізм allowed signers; GPG має власну модел�
 Підготовлено ізольовану ідентичність і правила роботи з історією.
 Підписи протидіють непомітній підміні авторства, PR і CI перевіряють зміни,
 захист гілки обмежує пряме втручання. Відкриті питання — особиста 2FA,
-незалежний review та підтвердження всіх віддалених експериментів.
+незалежний review. Віддалені перевірки push, PR і власної атрибуції виконані.
 
 Джерела: [GitHub: signed commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/about-commit-signature-verification),
 [protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches),

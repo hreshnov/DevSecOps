@@ -4,7 +4,8 @@
 **Дисципліна:** DevSecOps та забезпечення якості програмних продуктів.  
 **Дата:** 06.12.2026. [Основний репозиторій](https://github.com/hreshnov/DevSecOps),
 [приватний полігон](https://github.com/hreshnov/DevSecOps-leak-drill).
-Віддалені PR і доступ викладача: [фактичний стан](delivery-status.md).
+**Pull request:** [#6](https://github.com/hreshnov/DevSecOps/pull/6), squash merge виконано.
+Доступ викладача: [фактичний стан](delivery-status.md).
 
 ## Конфігурація й три рубежі
 
@@ -103,8 +104,14 @@ filter-repo; після очищення Gitleaks повернув 0 знахі�
 [commit-map](evidence/secrets/commit-map.txt).
 Два порожні коміти вилучені; початковий отримав новий хеш, старий підпис
 знято. Повний розбір і план реагування — [INCIDENT-001.md](../INCIDENT-001.md).
-Віддалене відтворення в приватному полігоні не підміняється локальним:
-його поточний стан позначений у [delivery-status.md](delivery-status.md).
+Віддалений полігон також перевірено: початкові три коміти опубліковані,
+потім виконаний force-with-lease тільки для цього приватного репозиторію.
+Свіжий клон GitHub містить один очищений коміт `b9db2f9`; Gitleaks — 0.
+[Протокол оновлення](evidence/remote/leak_remote_cleanup.log),
+[сканування свіжого клону](evidence/remote/leak_remote_scan.log),
+[машинний підсумок](evidence/remote/leak_remote_summary.json).
+
+![Три підписані коміти до очищення](evidence/github/leak-before.jpg)
 
 ## Додаткове завдання: Gitleaks і TruffleHog до очищення
 

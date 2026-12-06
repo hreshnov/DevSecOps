@@ -1,0 +1,11 @@
+remote: error: GH006: Protected branch update failed for refs/heads/main.        
+remote: 
+remote: - Commits must have verified signatures.        
+remote:   Found 1 violation:        
+remote: 
+remote:   6da95325b41d911e7ddfde2f66016aebc46afcae        
+remote: 
+remote: - Changes must be made through a pull request.        
+To github.com:hreshnov/DevSecOps.git
+ ! [remote rejected] 6da95325b41d911e7ddfde2f66016aebc46afcae -> main (protected branch hook declined)
+error: failed to push some refs to 'github.com:hreshnov/DevSecOps.git'

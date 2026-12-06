@@ -1,0 +1,10 @@
+[
+  {
+    "name": "signed_direct",
+    "exit": 1
+  },
+  {
+    "name": "unsigned_direct",
+    "exit": 1
+  }
+]

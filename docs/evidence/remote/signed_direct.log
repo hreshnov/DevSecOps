@@ -1,0 +1,6 @@
+remote: error: GH006: Protected branch update failed for refs/heads/main.        
+remote: 
+remote: - Changes must be made through a pull request.        
+To github.com:hreshnov/DevSecOps.git
+ ! [remote rejected] 9e47abb0649bd4625d31cb0a41ddf0b0b2c1211d -> main (protected branch hook declined)
+error: failed to push some refs to 'github.com:hreshnov/DevSecOps.git'

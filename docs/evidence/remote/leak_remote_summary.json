@@ -1,0 +1,7 @@
+{
+  "remote": "git@github.com:hreshnov/DevSecOps-leak-drill.git",
+  "before": "3f7bd925cad62ad4c2ec072981ba62b787aefcd6",
+  "after": "b9db2f9a57a5c503c1a0e25786e1b4f61c92be4b",
+  "fresh_clone_commit_count": 1,
+  "gitleaks_findings": 0
+}

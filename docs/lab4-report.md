@@ -3,7 +3,7 @@
 **Студент:** Грешнов Владислав Денисович, КН-26м. **Варіант:** 5.  
 **Дисципліна:** DevSecOps та забезпечення якості програмних продуктів.  
 **Дата:** 06.12.2026. [Репозиторій](https://github.com/hreshnov/DevSecOps).
-PR і стан публікації: [delivery-status.md](delivery-status.md).
+**Pull request:** [#8](https://github.com/hreshnov/DevSecOps/pull/8), squash merge виконано.
 
 ## A. Мутаційне тестування
 

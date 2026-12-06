@@ -1,0 +1,31 @@
+{
+  "repository": "hreshnov/DevSecOps",
+  "main": {
+    "require_pr": true,
+    "required_approvals": 0,
+    "require_signed_commits": true,
+    "require_linear_history": true,
+    "require_conversation_resolution": true,
+    "required_status_check": {
+      "name": "quality",
+      "source": "GitHub Actions"
+    },
+    "strict_status_checks": true,
+    "enforce_admins": true,
+    "allow_force_pushes": false,
+    "allow_deletions": false
+  },
+  "vigilant_mode": true,
+  "two_factor_authentication": false,
+  "lab_pull_requests": {
+    "1": 5,
+    "2": 6,
+    "3": 7,
+    "4": 8
+  },
+  "unsigned_pr": {
+    "number": 9,
+    "blocked_reason": "Commits must have verified signatures.",
+    "closed_without_merge": true
+  }
+}
