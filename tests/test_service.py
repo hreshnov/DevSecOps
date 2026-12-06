@@ -34,6 +34,13 @@ def test_fractional_elapsed_rounds_up(service_factory):
     assert service.finish('team-a', start, 0).score == 3599
 
 
+def test_equal_start_and_finish_is_valid(service_factory):
+    service, board, start = service_factory(elapsed=0)
+    result = service.finish('team-a', start, 0)
+    assert (result.score, result.eligible, result.record_updated) == (3600, True, True)
+    board.update_if_better.assert_called_once_with('team-a', 3600)
+
+
 def test_invalid_time_order_does_not_touch_leaderboard(service_factory):
     service, board, start = service_factory(-1)
     with pytest.raises(ValueError, match='^Час завершення раніший за початок гри$'):

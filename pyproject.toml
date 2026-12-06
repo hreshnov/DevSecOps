@@ -19,7 +19,7 @@ fail_under = 90
 
 [tool.mutmut]
 source_paths = ["src/"]
-do_not_mutate = ["src/escape_lab/__init__.py", "src/escape_lab/config.py", "src/escape_lab/service.py", "src/escape_lab/api.py"]
+do_not_mutate = ["src/escape_lab/__init__.py", "src/escape_lab/config.py", "src/escape_lab/api.py"]
 pytest_add_cli_args_test_selection = ["tests/"]
 max_stack_depth = 20
 use_setproctitle = false
