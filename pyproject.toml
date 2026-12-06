@@ -1,0 +1,25 @@
+[project]
+name = "escape-lab"
+version = "0.1.0"
+requires-python = ">=3.12"
+description = "DevSecOps variant 5: escape-room score service"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.coverage.run]
+branch = true
+source = ["src/escape_lab"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 90
+
+[tool.mutmut]
+source_paths = ["src/"]
+do_not_mutate = ["src/escape_lab/__init__.py", "src/escape_lab/config.py", "src/escape_lab/service.py", "src/escape_lab/api.py"]
+pytest_add_cli_args_test_selection = ["tests/"]
+max_stack_depth = 20
+use_setproctitle = false
