@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+mutants/
+.mypy_cache/
+.ruff_cache/
+# Local credentials and drill artefacts
+.env
+*.env
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.runtime/
+.tools/
+replacements.txt
+# OS/editor files
+.DS_Store
+.idea/
+.vscode/
+*.sqlite
+*.db
+# Large generated benchmark streams; compact evidence is tracked separately.
+perf/raw/

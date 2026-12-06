@@ -1,0 +1,4 @@
+# The owner must have write access. Add the real accepted reviewer for /docs/ and /.github/.
+* @hreshnov
+# /docs/ @REVIEWER_LOGIN
+# /.github/ @REVIEWER_LOGIN
