@@ -1,0 +1,6 @@
+detectors:
+  - name: EscapeMasterCode
+    keywords:
+      - ESC-
+    regex:
+      master_code: '(?:^|[^A-Za-z0-9-])(ESC-[0-9]{4}-[0-9]{4}-[0-9]{4})(?:$|[^A-Za-z0-9-])'
