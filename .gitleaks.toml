@@ -1,0 +1,10 @@
+title = "Escape Lab secret detection"
+[extend]
+useDefault = true
+
+[[rules]]
+id = "escape-master-code"
+description = "Master code: ESC followed by three groups of four digits"
+regex = '''(?:^|[^A-Za-z0-9-])(ESC-[0-9]{4}-[0-9]{4}-[0-9]{4})(?:$|[^A-Za-z0-9-])'''
+secretGroup = 1
+keywords = ["ESC-"]
